@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitWrapped 2026 — Your year in code, wrapped</title>
+<meta name="description" content="Type any GitHub username and get a visual 2026 year in review: stars, pushes, languages, top repos and an AI-written story. Public data only, no login.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c3aed'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./">Git<span>Wrapped</span> <em>2026</em></a>
+    <nav>
+      <a href="#generator">Generator</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Netlify Unwrapped · Track 2 · Year in review</p>
+      <h1>Your 2026,<br>wrapped in code.</h1>
+      <p class="lede">Type any GitHub username. Get a visual year in review: stars, pushes,
+        languages, top repos, superlatives and a story written about your year.
+        Public data only. No login. Nothing stored unless you choose to save it.</p>
+
+      <form id="generator" class="gen-form" autocomplete="off">
+        <label class="visually-hidden" for="username">GitHub username</label>
+        <input id="username" name="username" type="text" placeholder="github username — try cezo484"
+          maxlength="39" spellcheck="false" required>
+        <button id="generateBtn" type="submit">Wrap my year</button>
+        <button id="sampleBtn" type="button" class="ghost">Try a sample</button>
+      </form>
+
+      <details class="token-box">
+        <summary>Hitting GitHub's rate limit? Add a token (optional)</summary>
+        <p>Unauthenticated GitHub requests are limited to 60 per hour per IP.
+          A personal access token raises that to 5,000. It stays in this tab's
+          memory only — it is never sent anywhere except api.github.com, and it
+          is never stored.</p>
+        <label class="visually-hidden" for="ghToken">GitHub personal access token</label>
+        <input id="ghToken" type="password" placeholder="ghp_… (optional, in-memory only)" autocomplete="off">
+      </details>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="results" class="results wrap" hidden>
+    <div class="profile-card" id="profileCard"></div>
+
+    <div class="deck" id="deck">
+      <div class="slide" id="slide" aria-live="polite"></div>
+      <div class="deck-controls">
+        <button id="prevBtn" type="button" aria-label="Previous slide">&#8592; Prev</button>
+        <div id="dots" class="dots" role="tablist" aria-label="Slides"></div>
+        <button id="nextBtn" type="button" aria-label="Next slide">Next &#8594;</button>
+      </div>
+      <p class="deck-hint">Use arrow keys or swipe to move through your year.</p>
+    </div>
+
+    <div class="share-block">
+      <h2>Take it with you</h2>
+      <p>Download a share card, copy your link, or save your Wrapped to the public gallery.</p>
+      <canvas id="shareCanvas" width="1080" height="1350" aria-label="Share card preview"></canvas>
+      <div class="share-actions">
+        <button id="downloadBtn" type="button">Download PNG card</button>
+        <button id="copyLinkBtn" type="button" class="ghost">Copy my Wrapped link</button>
+        <button id="saveGalleryBtn" type="button" class="ghost">Save to public gallery</button>
+      </div>
+      <p id="shareStatus" class="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery wrap">
+    <h2>Community gallery</h2>
+    <p>Wrapped cards people chose to share. Saved in Netlify Database, shown newest first.</p>
+    <div id="galleryGrid" class="gallery-grid"></div>
+    <p id="galleryStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="how" class="how wrap">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Public GitHub data.</strong> We read your public profile, your public repos
+        (first 100) and your public events through the GitHub API. Private repos are
+        never touched and never shown.</li>
+      <li><strong>Honest numbers.</strong> Pushes, pull requests and active days come from
+        your most recent 200 public events, so they are a lower bound — the page
+        labels them as public activity, never as an exact yearly total.</li>
+      <li><strong>AI story.</strong> A short narrative is written for you through Netlify AI
+        Gateway from your stats. If the gateway is unavailable, a template story built
+        only from your real numbers is used instead — and the page says which one it is.</li>
+      <li><strong>Your choice to share.</strong> Nothing is stored by default. Saving to the
+        gallery stores only your username, public stats and the story text.</li>
+    </ol>
+    <p class="fineprint">GitWrapped is an independent entry for Netlify Unwrapped 2026 (Track 2).
+      It is not affiliated with GitHub or Netlify. GitHub and the GitHub logo are
+      trademarks of GitHub, Inc.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Built for Netlify Unwrapped · Track 2 — Year in review · Primitives: Netlify AI Gateway + Netlify Database</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

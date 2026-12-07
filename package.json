@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@netlify/database": "^1.0.0",
+    "openai": "^4.0.0"
+  },
+  "description": "GitWrapped 2026 — GitHub year in review generator. Netlify Unwrapped Track 2 entry.",
+  "name": "gitwrapped-2026",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test": "node --test tests/stats.test.js tests/functions.test.js tests/functions-direct.test.js tests/migration.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

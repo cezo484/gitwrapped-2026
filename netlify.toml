@@ -1,0 +1,15 @@
+# GitWrapped — no build step for the static site; `npm ci` installs the two
+# serverless-function dependencies (openai, @netlify/database) so Netlify can
+# bundle the functions. Publish directory is the project root.
+[build]
+  command = "npm ci"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' https://avatars.githubusercontent.com data:; connect-src 'self' https://api.github.com; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
